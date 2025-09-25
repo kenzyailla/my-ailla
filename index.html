@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستحضرات التجميل: الأسماء والتصنيفات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #9b59b6;
+            --skin: #f1c40f;
+            --hair: #e67e22;
+            --makeup: #e74c3c;
+            --body: #1abc9c;
+            --sun: #f39c12;
+            --fragrance: #8e44ad;
+            --deodorant: #16a085;
+            --oil: #d35400;
+           
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f3e5f5 0%, #e8f4f8 100%);
+            margin: 0;
+            padding: 20px;
+
+
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 36px;
+        }
+        
+        h2 {
+            color: var(--accent);
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 i {
+            margin-left: 10px;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        
+        .skin .category-header { background: var(--skin); }
+        .hair .category-header { background: var(--hair); }
+        .makeup .category-header { background: var(--makeup); }
+        .body .category-header { background: var(--body); }
+        .sun .category-header { background: var(--sun); }
+        .fragrance .category-header { background: var(--fragrance); }
+        .deodorant .category-header { background: var(--deodorant); }
+        .oil .category-header { background: var(--oil); }
+        
+        .category-body {
+            padding: 20px;
+        }
+        
+        .product-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .product-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-name {
+            font-weight: 500;
+        }
+        
+        .product-type {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .skin .product-type { color: var(--skin); }
+        .hair .product-type { color: var(--hair); }
+        .makeup .product-type { color: var(--makeup); }
+        .body .product-type { color: var(--body); }
+        .sun .product-type { color: var(--sun); }
+        .fragrance .product-type { color: var(--fragrance); }
+        .deodorant .product-type { color: var(--deodorant); }
+        .oil .product-type { color: var(--oil); }
+        
+        .usage-section {
+            background: #e8f4fc;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .usage-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .usage-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* خلطات مزيل العرق */
+        .formulas-section {
+            background: #e8f6f3;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        /* خلطات زيت الشعر */
+        .oil-formulas-section {
+            background: #fef5e7;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .formulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .formula-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .formula-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .formula-card h4 {
+            color: var(--deodorant);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .oil-formula-card h4 {
+            color: var(--oil);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .formula-card h4 i, .oil-formula-card h4 i {
+            margin-left: 10px;
+        }
+        
+        .formula-card ul, .oil-formula-card ul {
+            list-style-type: disc;
+            padding-right: 20px;
+            color: #555;
+        }
+        
+        .formula-card li, .oil-formula-card li {
+            margin-bottom: 8px;
+        }
+        
+        .formula-card p, .oil-formula-card p {
+            margin-top: 15px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+      .brightening-formulas-section {
+            background: linear-gradient(135deg, #f9f3f3 0%, #f0f3ff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .description {
+            text-align: center;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .warning-note {
+            background: #ffecb3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-right: 4px solid var(--warning);
+        }
+        
+        .warning-note h4 {
+            color: #d35400;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-note h4 i {
+            margin-left: 10px;
+        }
+        
+        .warning-note p {
+            color: var(--light-text);
+            margin: 0;
+        }
+        
+        .formulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .formula-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        
+        .formula-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .formula-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .formula-card h4 i {
+            margin-left: 10px;
+        }
+        
+        .formula-card p {
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+        
+        .formula-card ul {
+            list-style-type: disc;
+            padding-right: 20px;
+            color: #555;
+        }
+        
+        .formula-card li {
+            margin-bottom: 8px;
+        }
+        
+        .formula-card .usage-instruction {
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--light-text);
+        }
+        
+        .usage-table {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .usage-table h4 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .usage-table h4 i {
+            margin-left: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 2px solid var(--primary);
+            background: #f8f9fa;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+   .splash-section {
+            padding: 60px 20px;
+            background: url('https://images.unsplash.com/photo-1533139502658-0198f920d8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+         .splash-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+   .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+        }
+        .section-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+          .splash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .splash-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+        }
+        
+        .splash-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+         .card-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-header h3 i {
+            margin-left: 10px;
+        }
+        
+        .card-header p {
+            color: #ccc;
+            font-style: italic;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .ingredients-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .ingredients-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ingredient-name {
+            font-weight: 500;
+        }
+        
+        .ingredient-amount {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .ingredient-desc {
+            color: #aaa;
+            font-size: 14px;
+            font-style: italic;
+            width: 100%;
+            margin-top: 5px;
+        }
+        
+        .card-footer {
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .usage-note {
+            font-style: italic;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* ألوان خاصة لكل بطاقة */
+        .gold-card .card-header h3 { color: var(--gold); }
+        .silver-card .card-header h3 { color: var(--silver); }
+        .rose-gold-card .card-header h3 { color: var(--rose-gold); }
+        .diamond-card .card-header h3 { color: var(--diamond); }
+        .sapphire-card .card-header h3 { color: var(--sapphire); }
+        .emerald-card .card-header h3 { color: var(--emerald); }
+        
+        .gold-card { border-top: 4px solid var(--gold); }
+        .silver-card { border-top: 4px solid var(--silver); }
+        .rose-gold-card { border-top: 4px solid var(--rose-gold); }
+        .diamond-card { border-top: 4px solid var(--diamond); }
+        .sapphire-card { border-top: 4px solid var(--sapphire); }
+        .emerald-card { border-top: 4px solid var(--emerald); }
+        
+     
+        @media (max-width: 768px) {
+            .categories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .description {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مستحضرات التجميل: الأسماء والتصنيفات</h1>
+            <p class="description">دليل شامل لأسماء وتصنيفات مستحضرات التجميل والعناية الشخصية الشائعة</p>
+        </header>
+        
+        <div class="categories-container">
+            <!-- البشرة -->
+            <div class="category-card skin">
+                <div class="category-header">
+                    <h3><i class="fas fa-spa"></i> مستحضرات البشرة</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">مرطب البشرة</span>
+                            <span class="product-type">كريم/لوشن/جيل</span>
+                        </li>
+                        <li>
+                            <span class="product-name">غسول الوجه</span>
+                            <span class="product-type">جل/رغوة/زيت</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مصل البشرة</span>
+                            <span class="product-type">مصل مركز</span>
+                        </li>
+                        <li>
+                            <span class="product-name">تونر</span>
+                            <span class="product-type">سائل منعش</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مقشر</span>
+                            <span class="product-type">مقشر كيميائي/طبيعي</span>
+                        </li>
+                        <li>
+                            <span class="product-name">قناع الوجه</span>
+                            <span class="product-type">طين/ورق/كريم</span>
+                        </li>
+                        <li>
+                            <span class="product-name">علاج حب الشباب</span>
+                            <span class="product-type">جيل/كريم/لاصقات</span>
+                        </li>
+                        <li>
+                            <span class="product-name">كريم العيون</span>
+                            <span class="product-type">علاج منطقة العين</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- الشعر -->
+            <div class="category-card hair">
+                <div class="category-header">
+                    <h3><i class="fas fa-cut"></i> مستحضرات الشعر</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">شامبو</span>
+                            <span class="product-type">تنظيف/علاجي/لطيف</span>
+                        </li>
+                        <li>
+                            <span class="product-name">بلسم</span>
+                            <span class="product-type">ترطيب/تغذية/فك التشابك</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مصل الشعر</span>
+                            <span class="product-type">حماية/لمعان/تنعيم</span>
+                        </li>
+                        <li>
+                            <span class="product-name">زيت الشعر</span>
+                            <span class="product-type">تغذية/لمعان/حماية حرارية</span>
+                        </li>
+                        <li>
+                            <span class="product-name">ماسك الشعر</span>
+                            <span class="product-type">تغذية عميقة/إصلاح</span>
+                        </li>
+                        <li>
+                            <span class="product-name">منتج تصفيف</span>
+                            <span class="product-type">جيل/كريм/رغوة/سبري</span>
+                        </li>
+                        <li>
+                            <span class="product-name">علاج الشعر</span>
+                            <span class="product-type">بروتين/كيراتين/زيوت</span>
+                        </li>
+                        <li>
+                            <span class="product-name">صبغة الشعر</span>
+                            <span class="product-type">دائمة/شبه دائمة/مؤقتة</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- المكياج -->
+            <div class="category-card makeup">
+                <div class="category-header">
+                    <h3><i class="fas fa-palette"></i> المكياج</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">أساس البشرة</span>
+                            <span class="product-type"> foundation / BB cream / CC cream</span>
+                        </li>
+                        <li>
+                            <span class="product-name">كونسيلر</span>
+                            <span class="product-type">إخفاء العيوب</span>
+                        </li>
+                        <li>
+                            <span class="product-name">بودرة</span>
+                            <span class="product-type">شفافة/ملونة/مثبتة</span>
+                        </li>
+                        <li>
+                            <span class="product-name">أحمر الخدود</span>
+                            <span class="product-type">بودرة/كريم/جيل</span>
+                        </li>
+                        <li>
+                            <span class="product-name">ظلال العيون</span>
+                            <span class="product-type">بودرة/كريم/سائل</span>
+                        </li>
+                        <li>
+                            <span class="product-name">ماسكارا</span>
+                            <span class="product-type">تطويل/تكثيف/تجعيد</span>
+                        </li>
+                        <li>
+                            <span class="product-name">أحمر الشفاه</span>
+                            <span class="product-type">كريم/مات/لامع/ستين</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مثبت مكياج</span>
+                            <span class="product-type">سبري/جيل</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- الجسم -->
+            <div class="category-card body">
+                <div class="category-header">
+                    <h3><i class="fas fa-hands"></i> مستحضرات الجسم</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">غسول الجسم</span>
+                            <span class="product-type">جيل/صابون/زيت</span>
+                        </li>
+                        <li>
+                            <span class="product-name">لوشن الجسم</span>
+                            <span class="product-type">ترطيب/تغذية/تنعيم</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مقشر الجسم</span>
+                            <span class="product-type">ملح/سكر/قهوة</span>
+                        </li>
+                        <li>
+                            <span class="product-name">زيت الجسم</span>
+                            <span class="product-type">ترطيب/تدليك/تغذية</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مزيل العرق</span>
+                            <span class="product-type">سبري/ستيك/رول</span>
+                        </li>
+                        <li>
+                            <span class="product-name">كريم اليدين</span>
+                            <span class="product-type">ترطيب/حماية/علاج</span>
+                        </li>
+                        <li>
+                            <span class="product-name">كريم القدمين</span>
+                            <span class="product-type">ترطيب/علاج تشققات</span>
+                        </li>
+                        <li>
+                            <span class="product-name">منتج إزالة الشعر</span>
+                            <span class="product-type">شمع/كريم/سكر</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- العناية من الشمس -->
+            <div class="category-card sun">
+                <div class="category-header">
+                    <h3><i class="fas fa-sun"></i> العناية من الشمس</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">واقي شمس</span>
+                            <span class="product-type">كريم/لوشن/جيل/سبري</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مرطب شمسي</span>
+                            <span class="product-type">حماية وترطيب</span>
+                        </li>
+                        <li>
+                            <span class="product-name">برونزر</span>
+                            <span class="product-type">بودرة/كريم/زيت</span>
+                        </li>
+                        <li>
+                            <span class="product-name">علاج ما بعد الشمس</span>
+                            <span class="product-type">جيل/لوشن/رذاذ</span>
+                        </li>
+                        <li>
+                            <span class="product-name">واقي شمس للشعر</span>
+                            <span class="product-type">سبراي/زيت/مصل</span>
+                        </li>
+                        <li>
+                            <span class="product-name">مكملات حماية من الشمس</span>
+                            <span class="product-type">حبوب/مسحوق</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- العطور -->
+            <div class="category-card fragrance">
+                <div class="category-header">
+                    <h3><i class="fas fa-wind"></i> العطور</h3>
+                </div>
+                <div class="category-body">
+                    <ul class="product-list">
+                        <li>
+                            <span class="product-name">عطر</span>
+                            <span class="product-type">Eau de Parfum / Eau de Toilette</span>
+                        </li>
+                        <li>
+                            <span class="product-name">ماء عطر</span>
+                            <span class="product-type">Eau de Cologne / Eau Fraiche</span>
+                        </li>
+                        <li>
+                            <span class="product-name">عطر الجسم</span>
+                            <span class="product-type">لوشن/جيل/بخاخ</span>
+                        </li>
+                        <li>
+                            <span class="product-name">زيت عطري</span>
+                            <span class="product-type">تركيز عالي</span>
+                        </li>
+                        <li>
+                            <span class="product-name">معطر جو</span>
+                            <span class="product-type">بخاخ/شموع/زيت</span>
+                        </li>
+                        <li>
+                            <span class="product-name">سبراي للشعر</span>
+                            <span class="product-type">عطر وتصفيف</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم خلطات زيت الشعر -->
+        <div class="oil-formulas-section">
+            <h2><i class="fas fa-oil-can"></i> خلطات زيت الشعر الطبيعية (بالغرامات)</h2>
+            <p class="description">وصفات طبيعية فعالة لصنع زيوت شعر مغذية ومعالجة لمشاكل الشعر المختلفة</p>
+            
+            <div class="formulas-grid">
+                <!-- الخلطة الأولى -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-crown"></i> زيت نمو الشعر</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتحفيز نمو الشعر ومنع التساقط</p>
+                    <ul>
+                        <li>60 غرام <strong>زيت خروع</strong> (غني بالأحماض الدهنية)</li>
+                        <li>30 غرام <strong>زيت جوز الهند</strong> (ترطيب عميق)</li>
+                        <li>10 غرام <strong>زيت إكليل الجبل</strong> (تحفيز الدورة الدموية)</li>
+                        <li>5 قطرات <strong>زيت اللافندر</strong> (مهدئ لفروة الرأس)</li>
+                    </ul>
+                    <p>امزجي الزيوت جيداً. دلكي فروة الرأس بالخليط لمدة 5 دقائق. اتركيه لمدة ساعتين ثم اغسليه.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-sun"></i> زيت الشعر الجاف والمتقصف</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لترطيب الشعر الجاف وإصلاح التقصف</p>
+                    <ul>
+                        <li>50 غرام <strong>زيت أفوكادو</strong> (ترطيب عميق)</li>
+                        <li>30 غرام <strong>زيت لوز حلو</strong> (تغذية ونعومة)</li>
+                        <li>20 غرام <strong>زيت أرغان</strong> (إصلاح التقصف)</li>
+                        <li>5 قطرات <strong>زيت البرتقال</strong> (لمعان وتنعيم)</li>
+                    </ul>
+                    <p>طبقي الخليط على الشعر من المنتصف حتى الأطراف. غطي الشعر بقبعة استحمام واتركيه 45 دقيقة.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-feather-alt"></i> زيت الشعر الخفيف والرفيع</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لإضافة حجم وكثافة دون ثقل</p>
+                    <ul>
+                        <li>40 غرام <strong>زيت الجوجوبا</strong> (خفيف ولا يثقل الشعر)</li>
+                        <li>30 غرام <strong>زيت بذور العنب</strong> (لمعان خفيف)</li>
+                        <li>20 غرام <strong>زيت إكليل الجبل</strong> (تحفيز النمو)</li>
+                        <li>10 قطرات <strong>زيت النعناع</strong> (تحفيز الدورة الدموية)</li>
+                    </ul>
+                    <p>رشي الخليط على فروة الرأس وامشطيه بخفة. لا حاجة لغسله، يمكن تركه طوال الليل.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-wind"></i> زيت مكافحة القشرة</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لعلاج قشرة الرأس والحكة</p>
+                    <ul>
+                        <li>50 غرام <strong>زيت جوز الهند</strong> (مضاد للفطريات)</li>
+                        <li>30 غرام <strong>زيت زيتون</strong> (ترطيب فروة الرأس)</li>
+                        <li>10 غرام <strong>زيت شجرة الشاي</strong> (مضاد للبكتيريا والفطريات)</li>
+                        <li>5 قطرات <strong>زيت الليمون</strong> (تنظيف عميق)</li>
+                    </ul>
+                    <p>دلكي فروة الرأس بالخليط لمدة 10 دقائق. اتركيه لمدة 30 دقيقة ثم اغسليه بشامبو لطيف.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-magic"></i> زيت تموجات وتجعيدات الشعر</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتعزيز التموجات والتحكم في التجعد</p>
+                    <ul>
+                        <li>40 غرam <strong>زيت الجوجوبا</strong> (ترطيب دون ثقل)</li>
+                        <li>30 غرام <strong>زيت اللافندر</strong> (تهدئة فروة الرأس)</li>
+                        <li>20 غرام <strong>زيت بذور الكتان</strong> (تمليس طبيعي)</li>
+                        <li>10 قطرات <strong>زيت إكليل الجبل</strong> (تعزيز النمو)</li>
+                    </ul>
+                    <p>طبقي الخليط على الشعر المبلل. يمكن تركه دون غسل أو استخدام كمية قليلة للتمليس.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card oil-formula-card">
+                    <h4><i class="fas fa-shield-alt"></i> زيت حماية من الحرارة</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لحماية الشعر من أدوات التصفيف الحرارية</p>
+                    <ul>
+                        <li>50 غرام <strong>زيت أرغان</strong> (حماية حراريّة عالية)</li>
+                        <li>30 غرام <strong>زيت مارولا</strong> (امتصاص سريع)</li>
+                        <li>10 غرام <strong>زيت بذور القنب</strong> (ترطيب خفيف)</li>
+                        <li>5 قطرات <strong>زيت الإيلنغ</strong> (عطر فاخر)</li>
+                    </ul>
+                    <p>طبقي كمية صغيرة على الشعر الجاف قبل استخدام الأدوات الحرارية. يحمي حتى 180 درجة مئوية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم خلطات مزيل العرق -->
+        <div class="formulas-section">
+            <h2><i class="fas fa-mortar-pestle"></i> خلطات مزيل العرق الطبيعية (بالغرامات)</h2>
+            <p class="description">وصفات طبيعية فعالة لصنع مزيل عرق صحي وخالٍ من المواد الكيميائية الضارة</p>
+            
+            <div class="formulas-grid">
+                <!-- الخلطة الأولى -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-leaf"></i> مزيل العرق بزيت جوز الهند</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">للبشرة الحساسة والجافة</p>
+                    <ul>
+                        <li>55 غرام <strong>زيت جوز الهند</strong> (مضاد للبكتيريا)</li>
+                        <li>55 غرام <strong>صودا الخبز</strong> (امتصاص الرطوبة)</li>
+                        <li>30 غرام <strong>نشا الذرة</strong> (امتصاص العرق)</li>
+                        <li>10 قطرات <strong>زيت شجرة الشاي</strong> (مطهر طبيعي)</li>
+                    </ul>
+                    <p>اخلطي المكونات جيداً حتى تتجانس. احفظيها في وعاء زجاجي. ضعي كمية صغيرة تحت الإبطين باستخدام أصابعك.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-seedling"></i> مزيل عرق بعصير الليمون</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتبييض منطقة تحت الإبطين</p>
+                    <ul>
+                        <li>120 غرام <strong>ماء ورد</strong> (منعش ومنظف)</li>
+                        <li>60 غرام <strong>عصير ليمون طازج</strong> (قابض ومبيض)</li>
+                        <li>30 غرام <strong>خل تفاح</strong> (موازن للأس الهيدروجيني)</li>
+                        <li>5 قطرات <strong>زيت لافندر</strong> (عطر مهدئ)</li>
+                    </ul>
+                    <p>امزجي جميع المكونات في زجاجة رذاذ. رجي جيداً قبل كل استخدام. رشي تحت الإبطين واتركيه حتى يجف.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-pagelines"></i> مزيل عرق بالشبة</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50">للحماية طويلة المدى</p>
+                    <ul>
+                        <li>55 غرام <strong>مسحوق الشبة</strong> (قابض طبيعي)</li>
+                        <li>60 غرام <strong>ماء مقطر</strong> (قاعدة سائلة)</li>
+                        <li>15 غرام <strong>جليسيرين نباتي</strong> (مرطب)</li>
+                        <li>8 قطرات <strong>زيت إكليل الجبل</strong> (مضاد للبكتيريا)</li>
+                    </ul>
+                    <p>اخلطي المكونات حتى تذوب الشبة تماماً. انقلي المزيج إلى زجاجة رذاذ. رجي قبل الاستخدام ورشي تحت الإبطين.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-spa"></i> مزيل عرق بالصبار</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50">مهدئ للبشرة الملتهبة</p>
+                    <ul>
+                        <li>55 غرام <strong>جل الصبار</strong> (مهدئ ومرطب)</li>
+                        <li>30 غرام <strong>زبدة الشيا</strong> (حاجز وقائي)</li>
+                        <li>30 غرام <strong>صودا الخبز</strong> (امتصاص الرطوبة)</li>
+                        <li>7 قطرات <strong>زيت النعناع</strong> (انتعاش ومنعش)</li>
+                    </ul>
+                    <p>اذيبي زبدة الشيا ثم امزجيها مع باقي المكونات. احفظيها في وعاء محكم. ضعي طبقة رقيقة تحت الإبطين.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-wind"></i> مزيل عرق بالطين</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50">لإزالة السموم وتنقية المسام</p>
+                    <ul>
+                        <li>45 غرام <strong>طين بنتونيت</strong> (امتصاص السموم)</li>
+                        <li>30 غرام <strong>ماء مقطر</strong> (لعمل عجينة)</li>
+                        <li>15 غرام <strong>خل تفاح</strong> (توازن الأس الهيدروجيني)</li>
+                        <li>5 قطرات <strong>زيت الليمون</strong> (تعطير وتنظيف)</li>
+                    </ul>
+                    <p>اخلطي الطين مع الماء ثم أضيفي الخل والزيت. استخدمي فرشاة لوضعه تحت الإبطين. اتركيه 5 دقائق ثم اشطفيه.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-smile"></i> مزيل عرق بالأعشاب</h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50">لرائحة منعشة طوال اليوم</p>
+                    <ul>
+                        <li>120 غرام <strong>هاماميليس</strong> (قابض طبيعي)</li>
+                        <li>10 غرام <strong>إكليل الجبل المجفف</strong> (مضاد للبكتيريا)</li>
+                        <li>10 غرام <strong>نعناع مجفف</strong> (انتعاش ورائحة)</li>
+                        <li>10 قطرات <strong>زيت البرتقال</strong> (عطر منعش)</li>
+                    </ul>
+                    <p>انقعي الأعشاب في الهاماميليس لمدة أسبوع. صفي السائل وأضيفي الزيوت. رجي جيداً قبل الاستخدام.</p>
+                </div>
+            </div>
+        </div>
+        
+     
+        <!-- قسم خلطات كريم العيون -->
+        <div class="eye-formulas-section" style="background: #f0f8ff; padding: 30px; border-radius: 15px; margin: 40px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h2 style="color: #4682b4; text-align: center; margin-bottom: 20px;"><i class="fas fa-eye"></i> خلطات كريم العيون الطبيعية (بالغرامات)</h2>
+            <p class="description" style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">وصفات طبيعية فعالة لصنع كريمات عيون مغذية ومكافحة للتجاعيد والهالات السوداء</p>
+            
+            <div class="formulas-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <!-- الخلطة الأولى -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم مكافحة الهالات السوداء
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">للتخفيف من الهالات السوداء وانتفاخ العيون</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">30 غرام <strong>جل الصبار</strong> (مهدئ ومنعش)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت اللوز الحلو</strong> (مغذي ومرطب)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>عسل طبيعي</strong> (مضاد للالتهابات)</li>
+                        <li style="margin-bottom: 8px;">5 قطرات <strong>زيت فيتامين E</strong> (مضاد للأكسدة)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً حتى تتجانس. ضعي كمية صغيرة حول العيون قبل النوم واتركيه حتى الصباح.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم مضاد للتجاعيد
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لملء الخطوط الدقيقة وتجاعيد العيون</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">25 غرام <strong>زبدة الشيا</strong> (مرطب عميق)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>زيت بذور العنب</strong> (مكافح للتجاعيد)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>زيت أرغان</strong> (مرن ومغذي)</li>
+                        <li style="margin-bottom: 8px;">3 قطرات <strong>زيت الجزر</strong> (مجدّد للخلايا)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اذيبي زبدة الشيا ثم أضيفي الزيوت. ضعي الخليط حول العيون صباحاً ومساءً مع تدليك لطيف.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم منعش للعيون المتعبة
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">للتخفيف من إجهاد العيون وانتفاخها</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">20 غرام <strong>منقوع الشاي الأخضر</strong> (مضاد للأكسدة)</li>
+                        <li style="margin-bottom: 8px;">15 غرam <strong>هلام البابايا</strong> (منعش ومنظف)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>زيت النعناع</strong> (منعش ومنشط)</li>
+                        <li style="margin-bottom: 8px;">5 قطرات <strong>زيت الخيار</strong> (مهدئ ومنعش)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً. ضعي الخليط في الثلاجة لمدة 30 دقيقة ثم طبقي حول العيون.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم مرطب ومغذي
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لترطيب عميق ومنع الجفاف حول العيون</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">30 غرام <strong>زيت الجوجوبا</strong> (مرطب خفيف)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت الأفوكادو</strong> (مغذي وغني بالفيتامينات)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>شمع العسل</strong> (حاجز وقائي)</li>
+                        <li style="margin-bottom: 8px;">5 قطرات <strong>زيت البابونج</strong> (مهدئ للبشرة)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اذيبي شمع العسل ثم أضيفي الزيوت. استخدمي الخليط يومياً صباحاً ومساءً حول منطقة العيون.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم مبيض ومنظف
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتبييض المنطقة حول العيون وتوحيد اللون</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">25 غرام <strong>زبادي طبيعي</strong> (مبيض طبيعي)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>عصير ليمون</strong> (قابض ومبيض)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>عسل</strong> (مرطب ومضاد للبكتيريا)</li>
+                        <li style="margin-bottom: 8px;">5 قطرات <strong>ماء الورد</strong> (منعش ومنظف)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً. ضعي الخليط حول العيون لمدة 15 دقيقة ثم اشطفيه بالماء البارد.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #4682b4;">
+                    <h4 style="color: #4682b4; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="margin-left: 10px;"></i> كريم مكافح للانتفاخ
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">للتخفيف من انتفاخ ما تحت العيون</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">20 غرام <strong>هلام الصبار</strong> (مهدئ ومنعش)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>منقوع البابونج</strong> (مضاد للالتهاب)</li>
+                        <li style="margin-bottom: 8px;">10 غرام <strong>زيت اللافندر</strong> (مهدئ ومنعش)</li>
+                        <li style="margin-bottom: 8px;">5 قطرات <strong>زيت إكليل الجبل</strong> (منشط للدورة الدموية)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً. احفظي الخليط في الثلاجة. ضعي حول العيون عند الاستيقاظ.</p>
+                </div>
+            </div>
+        </div>
+        <!-- قسم خلطات الشامبو الفاخرة -->
+        <div class="shampoo-formulas-section" style="background: linear-gradient(135deg, #e6f7ff 0%, #f0e6ff 100%); padding: 30px; border-radius: 15px; margin: 40px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h2 style="color: #6a0dad; text-align: center; margin-bottom: 20px;"><i class="fas fa-pump-soap"></i> خلطات شامبو فاخرة طبيعية (بالغرامات)</h2>
+            <p class="description" style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">وصفات فاخرة مجربة وفعالة لصنع شامبو طبيعي يمنح شعركِ الفخامة والحيوية</p>
+            
+            <div class="formulas-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <!-- الخلطة الأولى -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-crown" style="margin-left: 10px;"></i> شامبو الكافيار الذهبي
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتغذية عميقة ولمعان ملكي</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو نباتية</strong> (لتنظيف لطيف)</li>
+                        <li style="margin-bottom: 8px;">30 غرام <strong>مستخلص كافيار</strong> (غني بالبروتينات)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت الأرغان</strong> (لمعان فاخر)</li>
+                        <li style="margin-bottom: 8px;">10 قطرات <strong>زيت الذهب</strong> (لتألق فاخر)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً. استخدمي كمية مناسبة على شعر مبلل مع التدليك لمدة 3 دقائق ثم اشطفيه.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-gem" style="margin-left: 10px;"></i> شامبو الألماس الأسود
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتكثيف الشعر وتقويته</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو كبريتات خالية</strong></li>
+                        <li style="margin-bottom: 8px;">25 غرام <strong>مسحوق الكربون النشط</strong> (لتنقية عميقة)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت الجوجوبا</strong> (لتكثيف الشعر)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>خلاصة التريكلوسيرا</strong> (لتغذية الجذور)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات حتى تتجانس. دلكي فروة الرأس لمدة 5 دقائق ثم اشطفيه جيداً.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-feather" style="margin-left: 10px;"></i> شامبو حرير الموراي
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لشعر ناعم كالحرير وخالٍ من التشابك</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو لطيفة</strong></li>
+                        <li style="margin-bottom: 8px;">30 غرام <strong>بروتين حرير</strong> (لنعومة فائقة)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت الماكاديميا</strong> (لترطيب عميق)</li>
+                        <li style="margin-bottom: 8px;">10 قطرات <strong>زيت الياسمين</strong> (لعطر فاخر)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات برفق. طبقي على الشعر مع التركيز على الأطراف. لا حاجة لبلسم بعدها.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-spa" style="margin-left: 10px;"></i> شامبو زنابق الوادي
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتنعيم الشعر المجعد وتسهيل تصفيفه</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو عضوية</strong></li>
+                        <li style="margin-bottom: 8px;">25 غرام <strong>مستخلص زنابق الوادي</strong> (لتنعيم طبيعي)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زبدة مانغو</strong> (لمكافحة التجعد)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>عسل مانوكا</strong> (لترطيب طويل الأمد)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات جيداً. استخدمي الشامبو مع تدليك لطيف. مناسب للشعر المجعد والخشن.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-moon" style="margin-left: 10px;"></i> شامبو ليلة مقمرة
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتنقية فروة الرأس وتقوية البصيلات</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو صافية</strong></li>
+                        <li style="margin-bottom: 8px;">30 غرام <strong>خلاصة زهرة القمر</strong> (لتنقية عميقة)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت بذور العنب</strong> (لتقوية الجذور)</li>
+                        <li style="margin-bottom: 8px;">10 قطرات <strong>زيت اللافندر</strong> (لتهدئة الفروة)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات برفق. دلكي الفروة لمدة 5 دقائق. استخدميه مرتين أسبوعياً لنتيجة مثالية.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9370db;">
+                    <h4 style="color: #9370db; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-fire" style="margin-left: 10px;"></i> شامبو الفانيليا الحار
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتحفيز نمو الشعر وإطالته</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">150 غرام <strong>قاعدة شامبو دقيقة</strong></li>
+                        <li style="margin-bottom: 8px;">25 غرام <strong>خلاصة الفانيليا</strong> (لرائحة فاخرة)</li>
+                        <li style="margin-bottom: 8px;">20 غرام <strong>زيت جوز الهند الدافئ</strong> (لتحفيز النمو)</li>
+                        <li style="margin-bottom: 8px;">15 غرام <strong>فلفل حار معتدل</strong> (لتنشيط الدورة الدموية)</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات بحذر. دلكي الفروة لمدة 3 دقائق. يشعر بدفء لطيف أثناء الاستخدام.</p>
+                </div>
+            </div>
+        </div>
+
+<!-- قسم خلطات الشامبو الاحترافية -->
+        <div class="pro-shampoo-formulas-section" style="background: linear-gradient(135deg, #e6f0ff 0%, #e6ffe6 100%); padding: 30px; border-radius: 15px; margin: 40px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h2 style="color: #2c7da0; text-align: center; margin-bottom: 20px;"><i class="fas fa-flask"></i> خلطات شامبو احترافية بمكونات التصنيع</h2>
+            <p class="description" style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">وصفات احترافية لصنع شامبو عالي الجودة باستخدام مكونات تصنيع متخصصة</p>
+            
+            <div class="formulas-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+                <!-- الخلطة الأولى -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-shower" style="margin-left: 10px;"></i> شامبو تكسابون للتنظيف العميق
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتنظيف قوي مع رغوة وفيرة</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">15% <strong>تكسابون (SLES)</strong> (عامل رغوي رئيسي)</li>
+                        <li style="margin-bottom: 8px;">5% <strong>كوكاميد DEA</strong> (معزز رغوة ومثبت)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>جلسيرين</strong> (مرطب)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>بولي كوارتينيو-10</strong> (مكثف ومطري)</li>
+                        <li style="margin-bottom: 8px;">0.5% <strong>عطر</strong> (رائحة منعشة)</li>
+                        <li style="margin-bottom: 8px;">0.2% <strong>ميثايزوثيازولينون</strong> (مادة حافظة)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات بالترتيب مع التحريك المستمر. اضبطي درجة الحموضة إلى 5.5-6.5.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-spa" style="margin-left: 10px;"></i> شامبو بيتائين للشعر الحساس
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لطيف على الفروة الحساسة مع ترطيب عميق</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">12% <strong>كوكو بيتائين</strong> (عامل رغوي لطيف)</li>
+                        <li style="margin-bottom: 8px;">8% <strong>ديسوديوم لوريث سلفوسكسينيت</strong> (منظف لطيف)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>بولي كوارتينيو-7</strong> (مطري ومكثف)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>بانثينول</strong> (مرطب ومغذي)</li>
+                        <li style="margin-bottom: 8px;">1% <strong>عسل</strong> (ملطف طبيعي)</li>
+                        <li style="margin-bottom: 8px;">0.5% <strong>كمبرلان</strong> (مكثف واستحلاب)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات مع التسخين الخفيف حتى 40°م. اضبطي الرقم الهيدروجيني إلى 5.5.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-crown" style="margin-left: 10px;"></i> شامبو بولي كوارتينيو للشعر الجاف
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لترطيب عميق وتسهيل التمشيط</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">10% <strong>تكسابون (SLES)</strong> (منظف أساسي)</li>
+                        <li style="margin-bottom: 8px;">4% <strong>كوكو بيتائين</strong> (معزز رغوة)</li>
+                        <li style="margin-bottom: 8px;">5% <strong>بولي كوارتينيو-10</strong> (مطري ومكثف)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>زيت الأرجان</strong> (ترطيب وتغذية)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>سيليكون</strong> (لمعان وسلاسة)</li>
+                        <li style="margin-bottom: 8px;">1% <strong>كمبرلان</strong> (مكثف واستحلاب)</li>
+                        <li style="margin-bottom: 8px;">0.8% <strong>كلوريد الصوديوم</strong> (مكثف)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات مع التسخين إلى 70°م ثم برديه ببطء مع التحريك.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-magic" style="margin-left: 10px;"></i> شامبو كمبرلان للكثافة واللمعان
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لإضافة حجم وكثافة مع لمعان طبيعي</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">14% <strong>تكسابون (SLES)</strong> (منظف أساسي)</li>
+                        <li style="margin-bottom: 8px;">5% <strong>كوكاميد DEA</strong> (مثبت رغوة)</li>
+                        <li style="margin-bottom: 8px;">4% <strong>كمبرلان</strong> (مكثف واستحلاب)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>بولي كوارتينيو-7</strong> (مطري ومكثف)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>بروتين حرير</strong> (لمعان ونعومة)</li>
+                        <li style="margin-bottom: 8px;">1% <strong>بانثينول</strong> (تغذية وترطيب)</li>
+                        <li style="margin-bottom: 8px;">0.5% <strong>عطر</strong> (رائحة منعشة)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات مع التحريك المستمر. اضبطي اللزوجة بإضافة كلوريد الصوديوم.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-leaf" style="margin-left: 10px;"></i> شامبو نباتي خالٍ من السلفات
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لشعر ناعم مع عناية نباتية لطيفة</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">15% <strong>كوكو غلوكوزيد</strong> (منظف نباتي لطيف)</li>
+                        <li style="margin-bottom: 8px;">8% <strong>ديسوديوم لوريث سلفوسكسينيت</strong> (منظف لطيف)</li>
+                        <li style="margin-bottom: 8px;">5% <strong>كوكو بيتائين</strong> (معزز رغوة نباتي)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>بولي كوارتينيو-10</strong> (مطري نباتي)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>مستخلص الصبار</strong> (ترطيب طبيعي)</li>
+                        <li style="margin-bottom: 8px;">1% <strong>كمبرلان</strong> (مكثف نباتي)</li>
+                        <li style="margin-bottom: 8px;">0.5% <strong>زيت اللافندر</strong> (عطر طبيعي)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات في درجة حرارة الغرفة. اضبطي الرقم الهيدروجيني إلى 5.5.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #2c7da0;">
+                    <h4 style="color: #2c7da0; margin-bottom: 15px; display: flex; align-items: center;">
+                        <i class="fas fa-fire" style="margin-left: 10px;"></i> شامبو علاجي للتقوية والنمو
+                    </h4>
+                    <p style="margin-bottom: 15px; font-weight: 500; color: #2c3e50;">لتقوية الشعر ومنع التساقط وتحفيز النمو</p>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #555;">
+                        <li style="margin-bottom: 8px;">12% <strong>تكسابون (SLES)</strong> (منظف أساسي)</li>
+                        <li style="margin-bottom: 8px;">6% <strong>كوكاميد DEA</strong> (مثبت رغوة)</li>
+                        <li style="margin-bottom: 8px;">4% <strong>بولي كوارتينيو-7</strong> (مطري ومكثف)</li>
+                        <li style="margin-bottom: 8px;">3% <strong>كافيين</strong> (تحفيز النمو)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>بيوتين</strong> (تقوية الشعر)</li>
+                        <li style="margin-bottom: 8px;">2% <strong>نياكيناميد</strong> (تقوية البصيلات)</li>
+                        <li style="margin-bottom: 8px;">1% <strong>كمبرلان</strong> (مكثف واستحلاب)</li>
+                        <li style="margin-bottom: 8px;">ماء مقطر حتى 100%</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #7f8c8d;">اخلطي المكونات مع التسخين الخفيف. اتركيه يبرد قبل إضافة المواد الفعالة.</p>
+                </div>
+            </div>
+        </div>
+        <!-- قسم قاعدة نسب صناعة الكريمات -->
+        <div class="formulation-guide-section" style="background: linear-gradient(135deg, #fff4e6 0%, #e6f7ff 100%); padding: 30px; border-radius: 15px; margin: 40px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h2 style="color: #d35400; text-align: center; margin-bottom: 20px;"><i class="fas fa-balance-scale"></i> دليل نسب مكونات صناعة الكريمات</h2>
+            <p class="description" style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">قاعدة علمية لنسب الزيوت والشموع والمواد الحافظة لصناعة مستحضرات التجميل</p>
+            
+            <div class="guide-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                
+                <!-- قسم الزيوت والدهون -->
+                <div class="guide-category" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #e67e22;">
+                    <h3 style="color: #e67e22; margin-bottom: 15px; text-align: center;"><i class="fas fa-oil-can"></i> الزيوت والدهون الأساسية</h3>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">الزيوت الخفيفة (للوجه)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زيت الجوجوبا، زيت بذور العنب، زيت اللوز: <strong>5-15%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">الزيوت المتوسطة (للبشرة العادية)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زيت الأفوكادو، زيت الأرغان، زيت الزيتون: <strong>10-20%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">الزيوت الثقيلة (للبشرة الجافة/الجسم)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زيت الجوجوبا، زيت الخروع، زيت السمسم: <strong>15-30%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">الزبدة (للكريمات الغنية)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زبدة الشيا، زبدة الكاكاو، زبدة المانجو: <strong>5-25%</strong></p>
+                    </div>
+                </div>
+                
+                <!-- قسم المستحلبات والشموع -->
+                <div class="guide-category" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #3498db;">
+                    <h3 style="color: #3498db; margin-bottom: 15px; text-align: center;"><i class="fas fa-vial"></i> المستحلبات والشموع</h3>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">مستحلبات التجميل (للمستحضرات المائية)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">أمولسيفير، مونتان واكس، بوليسوربات: <strong>3-8%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">شموع التثخين (للقوام)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">شمع النحل، شمع الكارنوبا، شمع الكاندليلا: <strong>2-10%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">مستحلبات ذاتية (للمستحضرات اللامائية)</h4>
+                        <p style="color: #555; margin-bottom: 5px;">أحادي وثنائي الجليسريد، سيتيل كحول: <strong>5-15%</strong></p>
+                    </div>
+                </div>
+                
+                <!-- قسم المواد الحافظة ومضادات الأكسدة -->
+                <div class="guide-category" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #27ae60;">
+                    <h3 style="color: #27ae60; margin-bottom: 15px; text-align: center;"><i class="fas fa-prescription-bottle"></i> المواد الحافظة ومضادات الأكسدة</h3>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">مواد حافظة شائعة</h4>
+                        <p style="color: #555; margin-bottom: 5px;">بنزوات الصوديوم، سوربات البوتاسيوم: <strong>0.1-0.5%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">فينوكسي إيثانول، كابريل غليكول: <strong>0.5-1%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">بارابين (ميثيل، إيثيل، بروبيل): <strong>0.1-0.3%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">مضادات أكسدة طبيعية</h4>
+                        <p style="color: #555; margin-bottom: 5px;">فيتامين E (توكوفيرول): <strong>0.1-0.5%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">مستخلص إكليل الجبل: <strong>0.2-0.8%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">حمض الأسكوربيك (فيتامين C): <strong>0.1-0.3%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">مثبتات ومكثفات</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زانثان غوم، كاربومير: <strong>0.1-1%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">سيلولوز مشتق: <strong>0.5-2%</strong></p>
+                    </div>
+                </div>
+                
+                <!-- قسم الإضافات والمركبات النشطة -->
+                <div class="guide-category" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 5px solid #9b59b6;">
+                    <h3 style="color: #9b59b6; margin-bottom: 15px; text-align: center;"><i class="fas fa-mortar-pestle"></i> الإضافات والمركبات النشطة</h3>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">المركبات النشطة</h4>
+                        <p style="color: #555; margin-bottom: 5px;">مستخلصات نباتية، فيتامينات: <strong>1-5%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">أحماض فواكه (AHA، BHA): <strong>0.5-5%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">مستخلص الشاي الأخضر، الريتينول: <strong>0.5-2%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">المرطبات والعوامل المرطبة</h4>
+                        <p style="color: #555; margin-bottom: 5px;">جلسيرين، بروبيلين غليكول: <strong>3-10%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">حمض الهيالورونيك: <strong>0.5-2%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">اليوريا، البانثينول: <strong>2-5%</strong></p>
+                    </div>
+                    <div class="guide-item" style="margin-bottom: 15px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 8px;">العطور والأصباغ</h4>
+                        <p style="color: #555; margin-bottom: 5px;">زيوت عطرية: <strong>0.1-0.5%</strong></p>
+                        <p style="color: #555; margin-bottom: 5px;">ألوان طبيعية: <strong>0.01-0.1%</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ملاحظات مهمة -->
+            <div class="important-notes" style="background: #ffeaa7; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <h4 style="color: #d35400; margin-bottom: 15px; text-align: center;"><i class="fas fa-exclamation-triangle"></i> ملاحظات مهمة</h4>
+                <ul style="color: #555; padding-right: 20px;">
+                    <li style="margin-bottom: 10px;">يجب حساب جميع النسب كنسبة مئوية من الوزن الكلي للمنتج النهائي.</li>
+                    <li style="margin-bottom: 10px;">يجب ضبط درجة الحموضة (pH) للمستحضرات بين 4.5-6.5 لتناسب البشرة.</li>
+                    <li style="margin-bottom: 10px;">اختبار التصاقية المنتج والتأكد من ثبات المستحلب قبل التعبئة.</li>
+                    <li style="margin-bottom: 10px;">إجراء اختبارات الثبات والحساسية قبل استخدام المنتج على نطاق واسع.</li>
+                    <li style="margin-bottom: 10px;">مراعاة قوانين ومتطلبات السلامة في بلدك عند تصنيع مستحضرات التجميل.</li>
+                </ul>
+            </div>
+        </div>
+
+    <div class="container">
+        <!-- قسم خلطات تفتيح البشرة -->
+        <div class="brightening-formulas-section">
+            <h2><i class="fas fa-magic"></i> خلطات تفتيح البشرة بالمكونات الفعالة</h2>
+            <p class="description">وصفات متقدمة لتفتيح البشرة باستخدام مكونات فعالة وتركيبات علمية</p>
+            
+            <div class="warning-note">
+                <h4><i class="fas fa-exclamation-triangle"></i> تنبيه هام</h4>
+                <p>يجب استشارة طبيب جلدية قبل استخدام هذه التركيبات. بعض المكونات مثل الهيدروكينون قد تكون محظورة في بعض البلدان أو تحتاج وصفة طبية. اختبر المنتج على منطقة صغيرة من الجلد قبل الاستخدام.</p>
+            </div>
+            
+            <div class="formulas-grid">
+                
+                <!-- الخلطة الأولى -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-star"></i> سيروم الهيدروكينون والهايالورونيك</h4>
+                    <p>لتفتيح intensivo مع ترطيب عميق</p>
+                    <ul>
+                        <li>2% <strong>هيدروكينون</strong> (مثبط التيروزيناز الرئيسي)</li>
+                        <li>1% <strong>حمض الهيالورونيك</strong> (ترطيب عميق وتعبئة)</li>
+                        <li>5% <strong>فيتامين C</strong> (مضاد أكسدة ويعزز التفتيح)</li>
+                        <li>2% <strong>نياسيناميد</strong> (يمنع نقل الميلانين)</li>
+                        <li>0.5% <strong>مستخلص عرق السوس</strong> (مضاد للالتهابات)</li>
+                        <li>ماء مقطر ومثبتات حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">يستخدم مساءً فقط. يوضع على البشرة النظيفة. لا يستخدم لأكثر من 3 أشهر متواصلة.</p>
+                </div>
+                
+                <!-- الخلطة الثانية -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-moon"></i> كريم ألفا أربوتين وكوجيك أسيد</h4>
+                    <p>بديل آمن للهيدروكينون مع فعالية عالية</p>
+                    <ul>
+                        <li>2% <strong>ألفا أربوتين</strong> (مثبط التيروزيناز الطبيعي)</li>
+                        <li>3% <strong>كوجيك أسيد</strong> (مثبط فعال لتكوين الميلانين)</li>
+                        <li>5% <strong>حمض الأزيليك</strong> (مضاد للبكتيريا ومفتح)</li>
+                        <li>2% <strong>ريتينول</strong> (تسريع تجدد الخلايا)</li>
+                        <li>3% <strong>نياكيناميد</strong> (تحسين حاجز الجلد)</li>
+                        <li>قاعدة كريم مناسبة حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">يستخدم مساءً بعد التنظيف. يبدأ استخدامه 3 مرات أسبوعياً ثم يزيد تدريجياً.</p>
+                </div>
+                
+                <!-- الخلطة الثالثة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-sun"></i> مصل فيتامين C والهايالورونيك</h4>
+                    <p>لحماية وتفتيح البشرة نهاراً</p>
+                    <ul>
+                        <li>15% <strong>فيتامين C (L-ascorbic acid)</strong> (مضاد أكسدة قوي)</li>
+                        <li>1% <strong>حمض الهيالورونيك</strong> (ترطيب وملمس ناعم)</li>
+                        <li>2% <strong>ألفا توكوفيرول</strong> (فيتامين E، يعزز فعالية فيتامين C)</li>
+                        <li>0.5% <strong>فيروليك أسيد</strong> (يزيد ثبات وفعالية فيتامين C)</li>
+                        <li>2% <strong>نياكيناميد</strong> (توحيد لون البشرة)</li>
+                        <li>ماء مقطر ومذيب مناسب حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">يستخدم صباحاً قبل واقي الشمس. يحضر بكميات صغيرة بسبب تأكسد فيتامين C.</p>
+                </div>
+                
+                <!-- الخلطة الرابعة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-tint"></i> علاج موضعي للبقع الداكنة</h4>
+                    <p>للبقع الداكنة والكلف والنمش</p>
+                    <ul>
+                        <li>4% <strong>هيدروكينون</strong> (للبقع العنيدة - بوصفة طبية)</li>
+                        <li>0.025% <strong>تريتينوين</strong> (تقشير وزيادة فعالية الهيدروكينون)</li>
+                        <li>1% <strong>هيدروكورتيزون</strong> (تقليل الالتهاب والتهيج)</li>
+                        <li>5% <strong>حمض الأزيليك</strong> (تثبيط نشاط التيروزيناز)</li>
+                        <li>2% <strong>حمض الساليسيليك</strong> (تقشير وتنظيف المسام)</li>
+                        <li>قاعدة كريم حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">تركيبة "الثلاثي" الكلاسيكية. تستخدم تحت إشراف طبي فقط. توضع على البقع فقط وليس على كامل الوجه.</p>
+                </div>
+                
+                <!-- الخلطة الخامسة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-leaf"></i> مصل طبيعي للتفتيح</h4>
+                    <p>بديل نباتي للمكونات الكيميائية</p>
+                    <ul>
+                        <li>5% <strong>حمض الأزيليك</strong> (مشتق من الحبوب، مضاد للبكتيريا)</li>
+                        <li>3% <strong>مستخلص عرق السوس</strong> (غلبيريزين - مثبط ميلانين)</li>
+                        <li>4% <strong>مستخلص التوت</strong> (حمض الإيلاجيك - تفتيح طبيعي)</li>
+                        <li>2% <strong>نياكيناميد</strong> (فيتامين B3 - توحيد اللون)</li>
+                        <li>1% <strong>حمض الهيالورونيك</strong> (ترطيب دون دهنية)</li>
+                        <li>ماء وخلاصات نباتية حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">يناسب البشرة الحساسة. يمكن استخدامه صباحاً ومساءً. يطبق بعد التنظيف وقبل المرطب.</p>
+                </div>
+                
+                <!-- الخلطة السادسة -->
+                <div class="formula-card">
+                    <h4><i class="fas fa-sync-alt"></i> علاج متكامل للتجديد والتفتيح</h4>
+                    <p>لتجديد البشرة وتفتيحها ومنع تصبغات المستقبل</p>
+                    <ul>
+                        <li>0.5% <strong>ريتينول</strong> (تجديد وتسريع دورة الخلايا)</li>
+                        <li>2% <strong>ألفا أربوتين</strong> (تفتيح آمن وفعال)</li>
+                        <li>5% <strong>فيتامين C</strong> (حماية من الجذور الحرة)</li>
+                        <li>3% <strong>حمض الأزيليك</strong> (منع ظهور البثور والتصبغات)</li>
+                        <li>2% <strong>حمض الهيالورونيك</strong> (ترطيب وتعافي البشرة)</li>
+                        <li>2% <strong>نياكيناميد</strong> (تحسين مرونة البشرة)</li>
+                        <li>قاعدة مصل حتى 100%</li>
+                    </ul>
+                    <p class="usage-instruction">برنامج متكامل يستخدم مساءً. يبدأ بمرتين أسبوعياً ويزيد تدريجياً. يرطب جيداً صباحاً ويستخدم واقي شمس.</p>
+                </div>
+            </div>
+              </div>
+            <!-- جدول إرشادات الاستخدام -->
+            <div class="usage-table">
+                <h4><i class="fas fa-info-circle"></i> إرشادات عامة لاستخدام مستحضرات التفتيح</h4>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المكون</th>
+                                <th>النسبة الآمنة</th>
+                                <th>ملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>هيدروكينون</td>
+                                <td>2-4% (بوصفة)</td>
+                                <td>لا يستخدم أكثر من 3 أشهر متواصلة</td>
+                            </tr>
+                            <tr>
+                                <td>ألفا أربوتين</td>
+                                <td>حتى 2%</td>
+                                <td>بديل آمن للهيدروكينون</td>
+                            </tr>
+                            <tr>
+                                <td>كوجيك أسيد</td>
+                                <td>1-3%</td>
+                                <td>قد يسبب حساسية لبعض البشرة</td>
+                            </tr>
+                            <tr>
+                                <td>حمض الأزيليك</td>
+                                <td>5-15%</td>
+                                <td>آمن للاستخدام الطويل</td>
+                            </tr>
+                            <tr>
+                                <td>ريتينول/تريتينوين</td>
+                                <td>0.025-1%</td>
+                                <td>يبدأ بتركيز منخفض ويزيد تدريجياً</td>
+                            </tr>
+                            <tr>
+                                <td>فيتامين C</td>
+                                <td>5-20%</td>
+                                <td>يخزن في مكان بارد ومظلم</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </section>
+           <div class="usage-section">
+            <h2>نصائح لاستخدام مستحضرات التجميل</h2>
+            <div class="usage-grid">
+                <div class="usage-card">
+                    <h4>اختيار المنتجات المناسبة</h4>
+                    <p>اختر المنتجات المناسبة لنوع بشرتك وشعرك واحتياجاتك الخاصة. استشر مختصاً إذا كنت غير متأكد.</p>
+                </div>
+                
+                <div class="usage-card">
+                    <h4>اختبار الحساسية</h4>
+                    <p>قبل استخدام أي منتج جديد، اختبره على منطقة صغيرة من الجلد لتتأكد من عدم وجود حساسية.</p>
+                </div>
+                
+                <div class="usage-card">
+                    <h4>التخزين الصحيح</h4>
+                    <p>احفظ مستحضرات التجميل في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة للحفاظ على فعاليتها.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>© 2023 دليل مستحضرات التجميل والعناية الشخصية</p>
+            <p>جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+</body>
+</html>
